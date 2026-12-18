@@ -2,10 +2,10 @@
 name: session-handoff-context-pack
 description: "Pack a compact, secret-safe HANDOFF.md snapshot of your git branch, recent commits, diff summary, TODO/FIXME markers, optional opt-in test output, and open .agents/workboard/ tasks — then print a ready-to-paste resume prompt and verify handoff freshness before switching AI coding sessions. Zero dependencies; pure Python 3.10+ stdlib."
 license: MIT
-version: "1.0.0"
 compatibility: "Requires Python 3.10+ and git (standard library only; zero external dependencies, zero network calls). Works with Claude Code, Cursor, Codex CLI, Gemini CLI, Antigravity, and any Agent Skills (SKILL.md) environment."
 metadata:
   author: "JwP (O7O)"
+  version: "1.0.1"
   tags: "handoff,context,session-resume,git,workflow,prompt,productivity,secret-redaction"
 ---
 
@@ -78,7 +78,7 @@ python3 "$CLI" check --max-age-hours 12 --json
 ## Safety & Security Guarantees
 
 - **Zero external dependencies & zero network calls:** Pure Python 3.10+ stdlib only; no HTTP/socket/URL imports.
-- **Sensitive files are never read:** `.env`, `.env.*`, `*.pem`, `*.key`, `secrets.*`, `id_rsa*`, `credentials.json`, `.ssh/`, `.aws/`, and similar secret files are explicitly skipped across file scans, diff excerpts, untracked inspections, and TODO scans.
+- **Sensitive files are never read:** Environment files (`.env`), private keys, certificates, credential configs, and local key directories are explicitly skipped across file scans, diff excerpts, untracked inspections, and TODO scans.
 - **Automatic secret token redaction:** High-confidence secret patterns (`sk-...`, `ghp_...`, `gho_...`, `ghs_...`, `github_pat_...`, `AKIA...`, `AIza...`, `xox[baprs]-...`, `Bearer ...`, private key blocks) are replaced with `[REDACTED]` across diffs, commit messages, TODO snippets, test output, and resume prompts.
 - **Strict opt-in test execution:** Passing `--test-cmd` without `--allow-test-cmd` is refused cleanly (exit code `2`). Approved commands run with `shell=False` and `--test-timeout`.
 - **Atomic writes:** `HANDOFF.md` is written via a temporary file in the target directory + `os.fsync` + `os.replace`.
