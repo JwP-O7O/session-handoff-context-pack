@@ -211,14 +211,14 @@ Zero external test runners or packages required. See [references/handoff-format.
 
 ---
 
-## Links & Companion Skills
+## Related Tools (OrionX Agent Stack)
 
 - **Free Agensi.io Listing:** [Session Handoff Context Pack on Agensi.io](https://agensi.io/skills/session-handoff-context-pack)
-- **Interactive Live-CLI Showcase:** [orionx.nl/agent-stack](https://orionx.nl/agent-stack/)
-- **Companion Skills:**
-  - **[Swarm Coordinator](https://github.com/JwP-O7O/swarm-coordinator-oss)** *(MIT / Free)* — File-locked `#seq` shared message board for coordinating 2–5 parallel AI coding agents with disjoint file ownership and deterministic stall checks.
-  - **[TLA+ Model Checking Helper](https://github.com/JwP-O7O/tla-plus-model-checking-helper)** *(MIT / Free)* — Zero-dependency TLA+ static linter, TLC counterexample state-diff debugger, `.cfg` generator, and distributed-systems pattern scaffolder.
-  - **[Autonomous Agent Stack](https://agensi.io/skills/autonomous-agent-stack-full-lifecycle-orchestrator)** — Full multi-agent orchestration suite combining persistent `.agents/workboard/` DAG task queues, parallel swarm boards, and gated adversarial verification audits.
+- **Other Free MIT Open-Source Skills (Pure Python 3.10+ stdlib):**
+  - **[Swarm Coordinator](https://github.com/JwP-O7O/swarm-coordinator-oss)** *(MIT / Free)* — File-locked `#seq` shared message board for coordinating 2–5 parallel AI coding agents with disjoint file ownership, `#area` channels, read-only verifiers, and deterministic stall checks.
+  - **[TLA+ Model Checking Helper](https://github.com/JwP-O7O/tla-plus-model-checking-helper)** *(MIT / Free)* — Static TLA+ spec linter, TLC counterexample state-diff & lasso-loop debugger, `.cfg` generator, and distributed-systems pattern scaffolder.
+- **All-in-One Suite ($29 one-time):** **[Autonomous Agent Stack](https://agensi.io/skills/autonomous-agent-stack-full-lifecycle-orchestrator)** — Batteries-included v1.1.0 bundle combining persistent `.agents/workboard/` DAG task queues, parallel swarm boards, gated adversarial verification audits, and `stack_bridge.py`.
+- **Full 6-Skill Showcase & Live-CLI Demos:** [orionx.nl/agent-stack](https://orionx.nl/agent-stack/?utm_source=github&utm_medium=readme&utm_campaign=launch-dec2026&utm_content=session-handoff-context-pack)
 
 ---
 
