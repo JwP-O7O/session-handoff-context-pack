@@ -30,6 +30,14 @@ jobs:
             --platform manylinux_2_17_x86_64 --implementation cp --abi none -d /tmp/hgw
           pipx install /tmp/hgw/hol_guard-3.63.0-py3-none-manylinux_2_17_x86_64.whl
           RUNTIME_BIN=$(find "$HOME/.local/share/pipx/venvs/hol-guard/lib" -path '*_native/hol-guard-runtime' -type f 2>/dev/null | head -1)
+          if [ -z "$RUNTIME_BIN" ]; then
+            echo "RUNTIME BIN NOT FOUND — listing venv:"
+            find "$HOME/.local/share/pipx/venvs/hol-guard" -maxdepth 4 2>/dev/null | head -30
+            find / -name 'hol-guard-runtime' -type f 2>/dev/null | head -3
+            RUNTIME_BIN=$(find / -name 'hol-guard-runtime' -type f 2>/dev/null | head -1)
+          fi
+          chmod +x "$RUNTIME_BIN"
+          "$RUNTIME_BIN" --version
           test -n "$RUNTIME_BIN" && test -x "$RUNTIME_BIN"
 
       - name: Run HOL Guard scan (consumer-mode, JSON)
