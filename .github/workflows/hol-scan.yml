@@ -27,6 +27,13 @@ jobs:
       - name: Install HOL Guard (pinned)
         run: pipx install hol-guard==3.63.0
 
+      - name: Diagnose environment
+        run: |
+          hol-guard doctor || true
+          NR=$HOME/.local/share/pipx/venvs/hol-guard/lib/python3.12/site-packages/codex_plugin_scanner/_native/hol-guard-runtime
+          ls -la "$NR" || true
+          "$NR" --version || true
+
       - name: Run HOL Guard scan (consumer-mode, JSON)
         run: |
           set -o pipefail
