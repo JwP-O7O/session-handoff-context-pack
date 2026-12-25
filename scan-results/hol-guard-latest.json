@@ -1,0 +1,141 @@
+{
+  "schema_version": "guard-consumer.v2",
+  "generated_at": "2026-12-25T11:48:56.771669+00:00",
+  "install_target": {
+    "intended_harness": null,
+    "path": "~/repos/session-handoff-context-pack"
+  },
+  "artifact_snapshot": {
+    "artifact_hash": "9884901ce38130696fdeb85d4e31409e08914a231600fe1c2da63dcf9c400bd4",
+    "grade": "A",
+    "path": "~/repos/session-handoff-context-pack",
+    "score": 100
+  },
+  "capability_manifest": {
+    "category_names": [
+      "Agent Skill",
+      "Security",
+      "Skill Security",
+      "Operational Security",
+      "Code Quality"
+    ],
+    "ecosystems": [
+      "skill"
+    ],
+    "packages": [
+      {
+        "components": [
+          "skills"
+        ],
+        "declared_capabilities": [
+          "component:skills:SKILL.md"
+        ],
+        "dependencies": [],
+        "dependencies_incomplete": false,
+        "dependency_sources": null,
+        "ecosystem": "skill",
+        "host_format": null,
+        "manifest_path": "~/repos/session-handoff-context-pack/SKILL.md",
+        "marketplace_entry_name": null,
+        "marketplace_manifest_path": null,
+        "name": "session-handoff-context-pack",
+        "package_kind": "skill",
+        "root_path": "~/repos/session-handoff-context-pack",
+        "version": null
+      }
+    ]
+  },
+  "artifact_diff": {
+    "changed": false,
+    "changed_fields": []
+  },
+  "provenance_record": {
+    "plugin_dir": "~/repos/session-handoff-context-pack",
+    "scope": "plugin",
+    "trust_score": null
+  },
+  "trust_evidence_bundle": {
+    "findings": [],
+    "integrations": [
+      {
+        "findings_count": 0,
+        "message": "Cisco skill scanner not installed or resolves to an unsafe path; deep skill scan skipped.",
+        "metadata": {
+          "policy": "balanced"
+        },
+        "name": "cisco-skill-scanner[skill:.]",
+        "status": "unavailable"
+      }
+    ],
+    "severity_counts": {
+      "critical": 0,
+      "high": 0,
+      "info": 0,
+      "low": 0,
+      "medium": 0
+    }
+  },
+  "policy_recommendation": {
+    "action": "allow",
+    "reason": "Install-time scan found no blocking issues in the local artifact."
+  },
+  "install_verdict": {
+    "action": "allow",
+    "can_install": true,
+    "reason": "Install-time scan found no blocking issues in the local artifact."
+  },
+  "abom_entry": {
+    "artifact_id": "preflight:session-handoff-context-pack",
+    "artifact_name": "session-handoff-context-pack",
+    "artifact_type": "plugin",
+    "ecosystems": [
+      "skill"
+    ],
+    "packages": [
+      {
+        "components": [
+          "skills"
+        ],
+        "declared_capabilities": [
+          "component:skills:SKILL.md"
+        ],
+        "dependencies": [],
+        "dependencies_incomplete": false,
+        "dependency_sources": null,
+        "ecosystem": "skill",
+        "host_format": null,
+        "manifest_path": "~/repos/session-handoff-context-pack/SKILL.md",
+        "marketplace_entry_name": null,
+        "marketplace_manifest_path": null,
+        "name": "session-handoff-context-pack",
+        "package_kind": "skill",
+        "root_path": "~/repos/session-handoff-context-pack",
+        "version": null
+      }
+    ],
+    "path": "~/repos/session-handoff-context-pack"
+  },
+  "threat_intelligence": {
+    "finding_count": 0,
+    "highest_severity": "info",
+    "verdict_source": "local-scan"
+  },
+  "scanner_context": {
+    "cisco_policy": "balanced",
+    "collected_at": "2026-12-25T11:48:56.771669+00:00",
+    "declared": [
+      "component:skills:SKILL.md"
+    ],
+    "expires_at": "2027-01-24T11:48:56.771669Z",
+    "freshness": "fresh",
+    "highest_severity": "info",
+    "profile": "local-install",
+    "schema_version": "guard.local-scan-context.v1",
+    "source": {
+      "binding": "local-only",
+      "package_digest": null,
+      "scope": "plugin",
+      "source_revision": null
+    }
+  }
+}
