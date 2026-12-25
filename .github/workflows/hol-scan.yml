@@ -24,15 +24,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install HOL Guard (pinned)
-        run: pipx install hol-guard==3.63.0
-
-      - name: Diagnose environment
+      - name: Install HOL Guard (native manylinux wheel, pinned)
         run: |
-          hol-guard doctor || true
-          NR=$HOME/.local/share/pipx/venvs/hol-guard/lib/python3.12/site-packages/codex_plugin_scanner/_native/hol-guard-runtime
-          ls -la "$NR" || true
-          "$NR" --version || true
+          python3 -m pip download hol-guard==3.63.0 --no-deps --only-binary=:all: \
+            --platform manylinux_2_17_x86_64 --implementation cp --abi none -d /tmp/hgw
+          pipx install /tmp/hgw/hol_guard-3.63.0-py3-none-manylinux_2_17_x86_64.whl
+          test -x "$HOME/.local/share/pipx/venvs/hol-guard/lib/python3.12/site-packages/codex_plugin_scanner/_native/hol-guard-runtime" || \
+          test -x "$HOME/.local/share/pipx/venvs/hol-guard/lib/python3.11/site-packages/codex_plugin_scanner/_native/hol-guard-runtime"
 
       - name: Run HOL Guard scan (consumer-mode, JSON)
         run: |
