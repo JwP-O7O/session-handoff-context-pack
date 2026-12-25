@@ -24,8 +24,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install HOL Guard (version-range pinned)
-        run: pipx install 'hol-guard>=3.63,<4'
+      - name: Install HOL Guard (pinned)
+        run: pipx install hol-guard==3.63.0
 
       - name: Run HOL Guard scan (consumer-mode, JSON)
         run: |
