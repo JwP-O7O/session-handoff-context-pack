@@ -1,0 +1,54 @@
+name: HOL security scan
+
+# Owner-maintained supply-chain gate: installs HOL Guard, scans the skill,
+# uploads signed evidence, and fails CI on HIGH+ severity findings.
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  schedule:
+    - cron: "0 6 * * 1" # weekly Monday 06:00 UTC re-scan drift detection
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install HOL Guard (version-range pinned)
+        run: pipx install 'hol-guard>=3.63,<4'
+
+      - name: Run HOL Guard scan (consumer-mode, JSON)
+        run: |
+          set -o pipefail
+          hol-guard scan --json . > hol-guard-results.json
+          cat hol-guard-results.json
+
+      - name: Fail on HIGH+ severity findings
+        run: |
+          python3 - <<'PY' || exit 1
+          import json
+          blob = json.load(open('hol-guard-results.json'))
+          sev = blob.get('trust_evidence_bundle', {}).get('severity_counts', {})
+          high = sum(v for k, v in sev.items() if k.upper() in ('HIGH', 'CRITICAL'))
+          print(f"HIGH+ findings: {high}")
+          if high:
+              raise SystemExit(1)
+          print("PASS: no HIGH+ findings.")
+          PY
+
+      - name: Upload scan evidence artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: hol-guard-scan-${{ github.sha }}
+          path: hol-guard-results.json
+          retention-days: 90

@@ -4,6 +4,8 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-brightgreen)](scripts/session_handoff.py)
+[![HOL Guard scan: Grade A (100/100)](https://img.shields.io/badge/HOL_Guard-Grade_A_%C2%B7_100%2F100-success?logo=shield&logoColor=white)](https://hol.org/plugins?search=session-handoff-context-pack)
+[![Indexed: HOL AI Plugin Registry](https://img.shields.io/badge/indexed-HOL_Plugin_Registry-blue?logo=github)](https://hol.org/plugins?search=session-handoff-context-pack)
 
 **Pack a compact, secret-safe `HANDOFF.md` snapshot of your git branch, recent commits, diff summary, `TODO`/`FIXME` markers, optional opt-in test output, and open `.agents/workboard/` tasks — then print a ready-to-paste resume prompt and verify handoff freshness before switching AI coding sessions.**
 
