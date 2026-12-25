@@ -38,7 +38,9 @@ jobs:
 
       - name: Run HOL Guard scan (consumer-mode, JSON)
         run: |
-          set -o pipefail
+          env | grep -iE 'pipx|hol|home' || true
+          hol-guard doctor || true
+          hol-guard scan --debug . || hol-guard scan .
           hol-guard scan --json . > hol-guard-results.json
           cat hol-guard-results.json
 
