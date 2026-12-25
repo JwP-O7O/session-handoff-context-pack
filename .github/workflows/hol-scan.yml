@@ -29,8 +29,8 @@ jobs:
           python3 -m pip download hol-guard==3.63.0 --no-deps --only-binary=:all: \
             --platform manylinux_2_17_x86_64 --implementation cp --abi none -d /tmp/hgw
           pipx install /tmp/hgw/hol_guard-3.63.0-py3-none-manylinux_2_17_x86_64.whl
-          test -x "$HOME/.local/share/pipx/venvs/hol-guard/lib/python3.12/site-packages/codex_plugin_scanner/_native/hol-guard-runtime" || \
-          test -x "$HOME/.local/share/pipx/venvs/hol-guard/lib/python3.11/site-packages/codex_plugin_scanner/_native/hol-guard-runtime"
+          RUNTIME_BIN=$(find "$HOME/.local/share/pipx/venvs/hol-guard/lib" -path '*_native/hol-guard-runtime' -type f 2>/dev/null | head -1)
+          test -n "$RUNTIME_BIN" && test -x "$RUNTIME_BIN"
 
       - name: Run HOL Guard scan (consumer-mode, JSON)
         run: |
